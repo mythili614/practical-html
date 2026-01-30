@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz</title>
+</head>
+
+<body>
+
+    <h2>Online Quiz</h2>
+
+    <form id="quizForm">
+
+        <!-- Question 1 -->
+        <p>1. HTML stands for?</p>
+        <input type="radio" name="q1" value="a" required> Hyper Text Markup Language<br>
+        <input type="radio" name="q1" value="b"> High Text Machine Language<br>
+        <input type="radio" name="q1" value="c"> Hyperlinks Text Mark Language<br>
+
+        <br>
+
+        <!-- Question 2 -->
+        <p>2. Which tag is used for JavaScript?</p>
+        <input type="radio" name="q2" value="a" required> &lt;js&gt;<br>
+        <input type="radio" name="q2" value="b"> &lt;javascript&gt;<br>
+        <input type="radio" name="q2" value="c"> &lt;script&gt;<br>
+
+        <br>
+
+        <input type="submit" value="Submit Quiz">
+
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        document.getElementById("quizForm").onsubmit = function () {
+
+            let score = 0;
+
+            let q1 = document.querySelector('input[name="q1"]:checked').value;
+            let q2 = document.querySelector('input[name="q2"]:checked').value;
+
+            if (q1 === "a") score++;
+            if (q2 === "c") score++;
+
+            document.getElementById("result").innerText =
+                "Your Score: " + score + " / 2";
+
+            return false;
+        };
+    </script>
+
+</body>
+</html>
